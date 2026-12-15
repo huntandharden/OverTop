@@ -7,6 +7,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strconv"
 	"strings"
 	"testing"
@@ -408,6 +409,9 @@ func TestScanAcceptsYARA(t *testing.T) {
 }
 
 func TestProcessGPUEndpointUnsupportedOnLinux(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("per-process GPU is supported on Windows")
+	}
 	srv, h := newSecTestServer(t)
 	req := httptest.NewRequest("GET", "http://127.0.0.1/api/process/gpu", nil)
 	req.Header.Set("X-OverTop-Token", srv.token)

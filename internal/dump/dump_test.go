@@ -11,7 +11,7 @@ import (
 func TestOutputPathIsSanitized(t *testing.T) {
 	at := time.Date(2026, 12, 15, 1, 2, 3, 0, time.UTC)
 	p := OutputPath("/d", `C:\x\..\evil name;rm -rf.exe`, 42, Mini, at)
-	if filepath.Dir(p) != "/d" || strings.ContainsAny(filepath.Base(p), `\;" `) {
+	if filepath.Dir(p) != filepath.Clean("/d") || strings.ContainsAny(filepath.Base(p), `\;" `) {
 		t.Fatalf("unsafe path %q", p)
 	}
 	if !strings.HasSuffix(p, "-42-20261215T010203Z-mini.dmp") {

@@ -58,10 +58,25 @@ func (m *Monitor) watchDirectoryWin32(ctx context.Context, rootDir string) {
 	if err != nil {
 		return
 	}
-	// Close handle on context cancellation to unblock synchronous ReadDirectoryChanges
+	// A synchronous ReadDirectoryChanges holds the file object, so CloseHandle from another
+	// goroutine would block behind it forever. Cancel the pending read first and close the
+	// handle only once the read loop has exited. The cancel repeats until then because a
+	// cancel issued before the read starts is lost.
+	done := make(chan struct{})
+	defer func() {
+		close(done)
+		_ = windows.CloseHandle(hDir)
+	}()
 	go func() {
 		<-ctx.Done()
-		_ = windows.CloseHandle(hDir)
+		for {
+			_ = windows.CancelIoEx(hDir, nil)
+			select {
+			case <-done:
+				return
+			case <-time.After(50 * time.Millisecond):
+			}
+		}
 	}()
 
 	selfExe, _ := os.Executable()
@@ -69,6 +84,9 @@ func (m *Monitor) watchDirectoryWin32(ctx context.Context, rootDir string) {
 	buf := make([]byte, 32*1024)
 
 	for {
+		if ctx.Err() != nil {
+			return
+		}
 		var bytesReturned uint32
 		err := windows.ReadDirectoryChanges(
 			hDir,
