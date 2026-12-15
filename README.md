@@ -76,6 +76,15 @@ Run `otop help` for the full, current list.
 - OverTop does not try to bypass protected processes, Defender or EDR.
 - Report vulnerabilities privately, see [SECURITY.md](SECURITY.md).
 
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org). Releases are not signed yet; this applies once the application is approved.
+
+- Only Windows binaries built from this repository by GitHub Actions are signed. Every signing request is approved manually.
+- Roles: author, reviewer and approver is [@huntandharden](https://github.com/huntandharden). Everyone with signing access uses multi-factor authentication.
+- Privacy: OverTop runs locally, listens on 127.0.0.1 only and sends no telemetry. External services are contacted only when you configure and trigger them.
+- Full text: [docs/CODE_SIGNING_POLICY.md](docs/CODE_SIGNING_POLICY.md).
+
 ## Documentation
 
 - [How it works](docs/HOW-IT-WORKS.md) · [Nasıl çalışır](docs/NASIL-CALISIR.md)
