@@ -28,7 +28,6 @@ const (
 	traceControlStop       = 1
 	traceLevelInformation  = 4
 	errorAlreadyExists     = 183
-	traceStopGrace         = 3 * time.Second
 )
 
 type wnodeHeader struct {
@@ -308,27 +307,13 @@ func (etwCollector) Run(ctx context.Context, ready func(), emit func(Event)) err
 	traceHandle := uint64(h)
 	defer procCloseTrace.Call(uintptr(traceHandle))
 
-	// ProcessTrace blocks until the session ends. Stopping the session and closing the
-	// trace handle both ask it to return; if it still does not (a callback stuck in the
-	// OS), Run gives up after traceStopGrace so that callers waiting for Run never hang.
-	finished := make(chan uintptr, 1)
 	go func() {
-		rr, _, _ := procProcessTrace.Call(uintptr(unsafe.Pointer(&traceHandle)), 1, 0, 0)
-		runtime.KeepAlive(lf)
-		finished <- rr
+		<-ctx.Done()
+		stopSession(handle, namePtr) // makes ProcessTrace return
 	}()
 	ready()
-	select {
-	case r = <-finished:
-	case <-ctx.Done():
-		stopSession(handle, namePtr)
-		procCloseTrace.Call(uintptr(traceHandle))
-		select {
-		case <-finished:
-		case <-time.After(traceStopGrace):
-		}
-		return nil
-	}
+	r, _, _ = procProcessTrace.Call(uintptr(unsafe.Pointer(&traceHandle)), 1, 0, 0)
+	runtime.KeepAlive(lf)
 	if ctx.Err() != nil {
 		return nil
 	}
