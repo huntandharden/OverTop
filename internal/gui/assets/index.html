@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OverTop — Every process tells a story.</title>
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/studio.css" />
+  <link rel="stylesheet" href="/inspector.css" />
+  <link rel="stylesheet" href="/help.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Collapsible Categorized Navigation Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-header">
+        <div class="brand-logo">
+          <img class="logo-mark" src="/logo.svg" width="34" height="34" alt="" />
+          <div class="brand-text">
+            <div class="brand-title">Over<span>Top</span></div>
+            <div class="brand-sub" id="brandModeBadge">PORTABLE</div>
+          </div>
+        </div>
+        <button class="icon-btn" id="btnToggleSidebar" title="Toggle Sidebar">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+        </button>
+      </div>
+
+      <nav class="nav-scroll" id="sidebarNav">
+        <div class="nav-section-title" data-i18n="sec_core">İzleme</div>
+        <button class="nav-item active" data-view="overview">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span class="nav-label" data-i18n="nav_overview">Genel Bakış</span>
+        </button>
+        <button class="nav-item" data-view="processes">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <span class="nav-label" data-i18n="nav_processes">Süreçler (Explorer)</span>
+          <span class="nav-badge" id="badgeProcCount">0</span>
+        </button>
+        <button class="nav-item" data-view="inspector">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>
+          <span class="nav-label" data-i18n="nav_inspector">Derin İnceleme</span>
+        </button>
+        <button class="nav-item" data-view="incidents"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span class="nav-label" data-i18n="nav_incidents">Olaylar</span></button>
+        <button class="nav-item" data-view="detections"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 21h20zM12 10v5M12 18h.01"/></svg><span class="nav-label" data-i18n="nav_detect">Tespitler (MITRE)</span></button>
+        <button class="nav-item" data-view="forensics"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h6l2 2h10v10H3z"/></svg><span class="nav-label" data-i18n="nav_forensics">Adli Araçlar</span></button>
+        <button class="nav-item" data-view="workloads"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 8l10 5 10-5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="nav-label" data-i18n="nav_workloads">İş yükleri</span></button>
+        <div class="nav-section-title" data-i18n="sec_gov">Yönetim</div>
+        <button class="nav-item" data-view="profiles"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h6m4 0h8M3 18h12m4 0h2M9 3v6h4V3zM15 15v6h4v-6z"/></svg><span class="nav-label" data-i18n="nav_profiles">Profiller</span></button>
+        <button class="nav-item" data-view="governor">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span class="nav-label" data-i18n="nav_governor">Governor, Bütçe & Kill List</span>
+        </button>
+        <details id="advanced"><summary class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span class="nav-label" data-i18n="tools">Araçlar</span></summary>
+        <button class="nav-item" data-view="performance">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-7"/></svg>
+          <span class="nav-label" data-i18n="nav_performance">Performans & Spike</span>
+        </button>
+        <button class="nav-item" data-view="procmon">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span class="nav-label" data-i18n="nav_procmon">Procmon Canlı İzleme</span>
+          <span class="nav-badge" id="badgeProcmonCount">0</span>
+        </button>
+        <button class="nav-item" data-view="network">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          <span class="nav-label" data-i18n="nav_network">Ağ & Açık Portlar</span>
+        </button>
+        <button class="nav-item" data-view="services">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span class="nav-label" data-i18n="nav_services">Servisler</span>
+        </button>
+        <button class="nav-item" data-view="startup">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span class="nav-label" data-i18n="nav_startup">Başlangıç & Görevler</span>
+        </button>
+        <button class="nav-item" data-view="containers">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <span class="nav-label" data-i18n="nav_containers">Docker, Uygulama & Oturum</span>
+        </button>
+        <button class="nav-item" data-view="hardware">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+          <span class="nav-label" data-i18n="nav_hardware">Donanım & Sensörler</span>
+        </button>
+        <button class="nav-item" data-view="security">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35M11 8v3M11 14h.01"/></svg>
+          <span class="nav-label" data-i18n="nav_security">Risk & Bellek Tarayıcı</span>
+        </button>
+        <button class="nav-item" data-view="toolkit">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          <span class="nav-label" data-i18n="nav_toolkit">Sistem Araç Seti & AI</span>
+        </button>
+        </details>
+        <button class="nav-item" data-view="settings">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9"/></svg>
+          <span class="nav-label" data-i18n="nav_settings">Ayarlar & Entegrasyon</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mini-meter">
+          <div class="mini-meter-hdr"><span>CPU</span><span class="mono" id="sbCpuVal">0.0%</span></div>
+          <div class="meter-track"><div class="meter-fill" id="sbCpuBar" data-st="width:0%;background:var(--accent)"></div></div>
+        </div>
+        <div class="mini-meter" data-st="margin-bottom:0">
+          <div class="mini-meter-hdr"><span>RAM</span><span class="mono" id="sbRamVal">0.0%</span></div>
+          <div class="meter-track"><div class="meter-fill" id="sbRamBar" data-st="width:0%;background:var(--violet)"></div></div>
+        </div>
+        <div class="sidebar-footer-details" data-st="margin-top:8px;color:var(--text-muted)" id="sbHostInfo">—</div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="view-title" id="activeViewTitle">Genel Bakış</h1>
+          <button class="search-trigger" id="btnOpenCmdPalette">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <span data-i18n="cmd_placeholder">Hızlı geçiş veya süreç ara...</span>
+            <span class="kbd">Ctrl+K</span>
+          </button>
+          
+        </div>
+
+        <div class="topbar-right">
+          <span class="badge badge-green" id="rescueBadge">RESCUE CORE: STANDBY</span>
+          <span id="btnToggleGovMode" role="status"></span>
+          <button class="btn btn-primary" id="markNow" data-onclick="markNow()" title="Ctrl + Shift + S"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg><span data-i18n="mark">Olay kaydet</span></button>
+          <button class="btn" id="helpButton" aria-haspopup="dialog" aria-keyshortcuts="F1" data-onclick="openGuide()"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4.5 2.6C12 12.4 12 13 12 14m0 3h.01"/></svg><span data-i18n="help">Yardım</span></button>
+          <details id="more"><summary class="btn" aria-label="Menu">•••</summary><div class="drop"><button class="btn btn-sm" id="btnOpenFindHandle" title="Find Handle or DLL (Ctrl+F)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span data-i18n="btn_find_handle">Handle / DLL Bul</span>
+            <span class="kbd" data-st="margin-left:4px">Ctrl+F</span>
+          </button>
+<button class="btn btn-sm" id="btnCleanRamQuick" title="Quick Working-Set RAM Cleaner">RAM Temizle</button>
+          <button class="btn btn-sm" id="density" data-onclick="document.body.classList.toggle('dense')" data-i18n="compact">Sıkı tablo</button>
+          
+          <select class="select" id="langSelect" data-st="padding:4px 7px;font-weight:700">
+            <option value="tr">TR</option>
+            <option value="en">EN</option>
+            <option value="de">DE</option>
+            <option value="fr">FR</option>
+            <option value="es">ES</option>
+          </select>
+          <button class="btn btn-sm" id="btnToggleTheme" title="Dark / Light Theme">◐</button>
+          <button class="btn" data-st="grid-column:1/-1" data-onclick="openGuide('about')" data-i18n="about" aria-haspopup="dialog">Hakkında</button></div></details>
+        </div>
+      </header>
+
+      <!-- Dynamic Workspace Container -->
+      <main class="workspace-body" id="workspaceContainer"></main>
+
+      <!-- Bottom Status Strip -->
+      <footer class="statusbar">
+        <div id="statusLeft">OverTop Portable Engine Ready</div>
+        <div class="mono" id="statusRight">Samples: 0 | Elevated: false</div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Global Find Handle or DLL Modal (Ctrl+F) -->
+  <div class="modal-backdrop" id="handleModal">
+    <div class="modal-window compact">
+      <div class="modal-header">
+        <div data-st="font-size:14.5px;font-weight:700">Global Handle, Kilitli Dosya veya DLL Ara (Process Explorer)</div>
+        <button class="icon-btn" data-onclick="closeHandleModal()">✕</button>
+      </div>
+      <div data-st="padding:10px 14px;border-bottom:1px solid var(--border);display:flex;gap:8px">
+        <input class="input" id="handleSearchInput" data-st="flex:1" placeholder="Dosya adı, klasör yolu, mutex veya .dll/.dylib adı yazın (örn: sqlite, kernel32, .log)..." />
+        <button class="btn btn-primary" data-onclick="runGlobalHandleSearch()">Tüm Süreçlerde Ara</button>
+      </div>
+      <div class="modal-body" data-st="padding:0">
+        <div class="table-wrap" data-st="border:none;border-radius:0" id="handleSearchResults">
+          <div data-st="padding:20px;color:var(--text-muted)">Hangi sürecin bir dosyayı, portu veya DLL'i kilitlediğini bulmak için arama yapın.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ctrl+K Command Palette Modal -->
+  <div class="modal-backdrop" id="cmdModal">
+    <div class="modal-window compact" data-st="height:440px">
+      <div data-st="padding:12px 14px;border-bottom:1px solid var(--border);display:flex;gap:8px;align-items:center">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input class="input" id="cmdInput" data-st="flex:1;border:none;background:transparent;font-size:13.5px" placeholder="Sekmeye git, aksiyon çalıştır veya çalışan bir PID/süreç seç..." />
+        <button class="icon-btn" data-onclick="closeCmdModal()">✕</button>
+      </div>
+      <div class="modal-body" id="cmdList" data-st="padding:8px"></div>
+    </div>
+  </div>
+
+  <!-- Custom Right-Click Process Context Menu -->
+  <div class="ctx-menu" id="ctxMenu"></div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="/style.js"></script>
+  <script src="/i18n.js"></script>
+  <script src="/app.js"></script>
+  <script src="/modals.js"></script>
+  <script src="/studio.js"></script>
+  <script src="/inspector.js"></script>
+  <script src="/guide-topics.js"></script>
+  <script src="/help.js"></script>
+  <script src="/detections.js"></script>
+<script src="/forensics.js"></script>
+<script src="/actions.js"></script>
+</body>
+</html>

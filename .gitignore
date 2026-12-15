@@ -1,0 +1,73 @@
+# Build output and packages
+/dist/
+/bin/
+/overtop
+/otop
+/overtop.exe
+/otop.exe
+/idlebench
+*.exe
+*.dll
+*.so
+*.dylib
+*.app/
+*.zip
+*.tar.gz
+*.dmg
+*.msi
+*.sha256.tmp
+
+# Local tool caches and AI/graph output
+/graphify-out/
+/.gopath/
+/.gocache/
+
+# User uploads and runtime data (may contain personal data)
+/uploads/
+
+data/
+**/data/
+ui-cache/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Browser profile files (WebView2/Chrome) that must never be committed
+Login Data*
+Cookies*
+History
+Web Data*
+Local State
+Preferences
+
+# Profiles, dumps and traces produced by diagnostics
+*.pb.gz
+*.pprof
+*.dmp
+*.mdmp
+*.etl
+*.evtx
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.cer
+credentials*.json
+secrets*
+
+# Test & coverage
+*.test
+*.out
+coverage.txt
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

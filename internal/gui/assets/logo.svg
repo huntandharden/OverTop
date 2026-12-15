@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="OverTop">
+  <defs>
+    <linearGradient id="tile" x2="1" y2="1"><stop stop-color="#260d14"/><stop offset="1" stop-color="#070609"/></linearGradient>
+    <linearGradient id="rim" x2="0" y2="1"><stop stop-color="#7a282b"/><stop offset="1" stop-color="#30141c"/></linearGradient>
+  </defs>
+  <rect x="1" y="1" width="254" height="254" rx="54" fill="url(#tile)" stroke="url(#rim)" stroke-width="2"/>
+  <linearGradient id="f0" gradientUnits="userSpaceOnUse" x2="0" y2="256"><stop stop-color="#ff5648"/><stop offset="1" stop-color="#e10828"/></linearGradient>
+  <polygon fill="url(#f0)" points="22,86 22,68 128,13 234,68 234,86 200,102 200,87 128,50 56,87 56,102 "/>
+  <linearGradient id="f1" gradientUnits="userSpaceOnUse" x2="0" y2="256"><stop stop-color="#fe2b38"/><stop offset="1" stop-color="#ad001e"/></linearGradient>
+  <polygon fill="url(#f1)" points="22,103 56,120 56,166 121,199 121,239 22,187 "/>
+  <linearGradient id="f2" gradientUnits="userSpaceOnUse" x2="0" y2="256"><stop stop-color="#ff4543"/><stop offset="1" stop-color="#eb0023"/></linearGradient>
+  <polygon fill="url(#f2)" points="234,103 200,120 200,166 135,199 135,239 234,187 "/>
+  <linearGradient id="f3" gradientUnits="userSpaceOnUse" x2="0" y2="256"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#e6dadd"/></linearGradient>
+  <polygon fill="url(#f3)" points="67,98 128,67 189,98 189,121 144,103 144,168 128,179 112,168 112,103 67,121 "/>
+</svg>

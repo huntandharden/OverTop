@@ -1,0 +1,171 @@
+/* The shell owns the viewport. Sections and the process name remain visible. */
+.workspace-body.ixWorkspace{
+  --ix-row:40px;
+  display:grid;grid-template-rows:auto minmax(0,1fr);gap:15px;min-width:0;
+}
+.ixHead,.ixName,.ixTitle,.ixPager,.ixSignature,.ixRail button,.ixFacts dd{
+  display:flex;align-items:center;gap:10px;min-width:0;
+}
+.ixHead{min-height:48px;position:relative;z-index:4}
+.ixName{flex:1;flex-direction:column;gap:3px;align-items:stretch;margin-left:4px}
+.ixHead h2,.ixTitle h2{font-size:18px;min-width:0;letter-spacing:-.35px}
+.ixHead h2,.ixHead small,.ixFacts dd span,.ixSignature span,.ixRail span{
+  text-overflow:ellipsis;white-space:nowrap;overflow:hidden;
+}
+.ixHead .ixIcon{width:34px;height:34px;justify-content:center;padding:0}
+.ixHead :is(button,summary){flex:none}
+#ixActions{position:relative}
+#ixActions>div{
+  position:absolute;right:0;top:calc(100% + 7px);min-width:198px;display:grid;gap:2px;
+  border:1px solid var(--border-strong);border-radius:10px;box-shadow:var(--shadow);
+  background:var(--bg-surface);padding:7px;
+}
+#ixActions button{border:0;background:transparent;color:var(--text);padding:9px 12px;text-align:left;border-radius:6px;cursor:pointer}
+#ixActions button:hover{background:var(--bg-hover)}
+#ixActions button[data-action=kill]{color:var(--crimson);border-top:1px solid var(--border)}
+.ixGrid{
+  display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;min-height:0;
+  min-width:0;container-type:inline-size;
+}
+.ixRail,.ixPanel,.ixMessage{min-width:0;min-height:0;background:var(--bg-surface);border:1px solid var(--border);border-radius:12px}
+.ixRail{display:grid;grid-template-columns:1fr 1.35fr repeat(8,1fr);padding:4px;gap:3px;background:linear-gradient(115deg,var(--beam),transparent 36%),var(--bg-sidebar)}
+.ixRail button{
+  justify-content:center;flex-direction:column;gap:5px;position:relative;background:none;
+  border:1px solid transparent;border-radius:8px;padding:9px 0;color:var(--text-secondary);
+  font-size:13px;font-weight:500;cursor:pointer;
+}
+.ixRail button svg{flex:none;color:var(--text-muted);width:19px;height:19px}
+.ixRail button:not([aria-selected=true]):hover{background:var(--bg-hover)}
+.ixRail [aria-selected=true]{
+  background:linear-gradient(0deg,var(--flare),var(--accent-soft));color:var(--text);font-weight:650;
+  border-color:var(--flare);
+}
+.ixRail [aria-selected=true] svg{color:var(--accent-hover)}
+.ixRail [aria-selected=true]::after{content:"";position:absolute;bottom:-1px;width:55%;height:3px;border-radius:3px;background:var(--stripe)}
+.ixRail button:focus-visible{outline-offset:-2px}
+.ixGrid .ixTitle{justify-content:flex-start}
+.ixGrid .ixTitle input{margin-left:auto;flex:0 1 280px;min-width:105px}
+.ixTitle h2,.ixWait{white-space:nowrap}
+.ixTitle .ixWait{font-size:12px;color:var(--amber);background:var(--amber-soft);border-color:transparent}
+.ixTitle .ixWait[aria-pressed=true]{border-color:var(--amber);color:var(--text);background:var(--amber-soft)}
+.ixHead{padding-left:4px}
+.ixName{border-left:3px solid var(--brand);padding-left:12px}
+.ixName h2{font-size:20px;font-weight:700;letter-spacing:-.4px}
+.ixMessage{display:grid;place-content:center;justify-items:center;gap:12px}
+.ixPanel,#pmBody{display:flex;flex-direction:column;gap:12px;padding:18px}
+.ixTitle{justify-content:space-between;min-height:36px}
+.ixTitle input{width:min(47%,280px)}
+#pmBody{flex:1;min-width:0;min-height:0;padding:0;overflow:auto;scrollbar-width:thin}
+#pmBody:focus-visible{outline:1px solid var(--accent);outline-offset:-2px}
+.ixPicker .table-wrap,#pmBody .table-wrap{min-height:88px;flex:1 1 0;overflow:auto;--ix-row:40px}
+.ixPicker .table-wrap{--ix-row:46px}
+.ixPicker table th:not(:first-child){width:15%}
+.ixPicker td:last-child{text-align:right}
+.ixPicker tr[data-pid]{cursor:pointer}
+.ixPanel table.data-grid tbody td{font-size:13px;height:var(--ix-row);padding:0 9px;vertical-align:middle;user-select:text}
+.ixPanel table.data-grid thead th{font-weight:600;padding:8px 9px;cursor:default;text-transform:none}
+.ixPanel table.data-grid tbody td.ixEmpty{color:var(--text-muted);height:68px;text-align:center}
+.ixPanel .table-wrap .btn{min-height:26px;padding:3px 7px;font-size:12px}
+.ixPanel .table-wrap .badge{max-width:100%;text-overflow:ellipsis;overflow:hidden}
+.ixPager{justify-content:flex-end;gap:8px;font-variant-numeric:tabular-nums}
+.ixPager span{margin-right:auto;color:var(--text-muted);font-size:13px}
+.ixPager button{padding:4px 11px;min-height:29px}
+.ixSignature{padding:12px 14px;border-radius:8px;background:var(--bg-elevated);color:var(--text-secondary);flex-shrink:0}
+.ixSignature.verified{color:var(--emerald);background:var(--emerald-soft)}
+.ixSignature strong,.ixSignature svg{flex:none}
+.ixSignature span{margin-left:auto;font-size:13px;color:var(--text-secondary)}
+.ixFacts{display:grid;flex:1;align-content:start;grid-auto-rows:minmax(33px,min(5.8vh,57px))}
+.ixFacts>div{display:grid;grid-template-columns:clamp(142px,20%,200px) minmax(0,1fr);gap:10px;align-items:center;border-bottom:1px solid var(--border)}
+.ixFacts>div:last-child{border:none}
+.ixFacts dt{color:var(--text-muted);font-weight:500}
+.ixFacts dd{user-select:text;justify-content:space-between}
+.ixFacts dd .textLink,.ixSignature .textLink{padding:0 6px;font-size:16px}
+.ixFacts div:nth-child(5) dd{font:12px Consolas,monospace}
+.ixFacts div:nth-child(5) dd span{white-space:normal;overflow-wrap:anywhere}
+#ixFull{margin:auto;width:min(670px,88vw);padding:24px;color:var(--text);background:var(--bg-surface);border:1px solid var(--border-strong);border-radius:12px}
+#ixFull::backdrop{background:#020a17a6}
+#ixFull pre{margin-top:16px;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+#pmBody .code-block{min-height:72px;overflow-wrap:anywhere}
+#pmBody .code-block:empty{display:none}
+#pmBody .card{gap:6px;max-height:25%;overflow:auto;flex-shrink:0}
+#pmBody>div:not(.table-wrap){flex-wrap:wrap}
+#pmBody .ixSignature{flex-wrap:nowrap}
+#pmBody[data-section=ai] .table-wrap{max-height:40%!important}
+/* Threads and wait chains share the same measured page, with no nested scroll areas. */
+#pmBody[data-section=threads],#pmBody[data-section=threads] .table-wrap{overflow:clip;min-height:0}
+.ixThreads th:nth-child(1){width:9%}
+.ixThreads th:nth-child(3){width:clamp(112px,16%,210px)}
+.ixThreads th:nth-child(4){width:10%}
+.ixThreads th:nth-child(5){width:14%}
+.ixThreads th:nth-child(6){width:170px}
+.ixThreads .badge{font-family:"Segoe UI",sans-serif;font-size:11px}
+.ixThreads tbody td:last-child .btn{font-family:"Segoe UI",sans-serif}
+.ixPanel :is(.ixThreads,.ixChains) tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg-elevated) 32%, transparent)}
+.ixPanel :is(.ixThreads,.ixChains) tbody tr:hover{background:var(--bg-hover)}
+#pmBody[data-section=memory] th:nth-child(3){width:15%!important}
+@container (max-width:940px){
+  .ixRail button{font-size:12px}
+  .ixThreads th:nth-child(6){width:153px}
+}
+@container (max-width:800px){
+  .ixRail{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+  .ixRail button{flex-direction:row;gap:5px;min-height:32px;padding:4px 0}
+  .ixRail button svg{width:16px;height:16px}
+  .ixTitle .ixWait{padding:5px 8px}
+  .ixThreads th:nth-child(4){width:63px}
+  .ixThreads th:nth-child(5){width:85px}
+}
+@container (max-width:620px){
+  .ixRail button svg{display:none}
+  .ixRail button{font-size:11px}
+  .ixThreads th:nth-child(6){width:135px}
+  .ixThreads th:nth-child(5){width:72px}
+  .ixPanel .ixThreads tbody td .btn{padding:3px 4px}
+}
+@media(max-width:1190px){
+  .ixPanel{padding:13px}
+  .ixPanel table.data-grid :is(thead th,tbody td){padding-left:5px;padding-right:5px;font-size:12px}
+  #pmBody[data-section=memory] th:nth-child(1){width:112px!important}
+  #pmBody[data-section=memory] th:nth-child(4){width:77px!important}
+  #pmBody[data-section=memory] th:nth-child(6){width:80px!important}
+}
+@media(max-height:785px){
+  .workspace-body.ixWorkspace{gap:10px;padding-top:12px;padding-bottom:12px}
+  .ixPanel,#pmBody{gap:9px}
+  .ixPanel{padding:13px}
+  .ixFacts{grid-auto-rows:minmax(32px,min(5.1vh,40px))}
+  .ixSignature{padding:9px 11px}
+  .ixGrid{gap:9px}
+  .ixRail button{padding-block:5px;gap:4px}
+  .ixName h2{font-size:18px}
+}
+@media(max-width:980px),(max-height:610px){
+  .ixHead{gap:6px}.ixHead button,.ixHead summary{padding:5px}
+  .ixHead .ixName{gap:1px}
+  .ixHead h2,.ixTitle h2{font-size:16px}
+}
+
+
+@media(max-height:730px){
+  .ixFacts{grid-auto-rows:minmax(26px,4.72vh)}
+  .ixRail button{font-size:12px}
+}
+@media(max-height:650px){
+  .workspace-body.ixWorkspace{padding-block:8px;gap:7px}
+  .ixHead{min-height:38px}
+  .ixGrid,.ixPanel,#pmBody{gap:7px}
+  .ixPanel{padding:9px}
+  #pmBody .table-wrap{--ix-row:34px}
+  .ixSignature{padding:5px 9px}
+  .ixFacts{grid-auto-rows:4.45vh;font-size:13px}
+  .ixFacts div:nth-child(5) dd span{white-space:nowrap}
+  .ixRail button{padding-block:3px}
+}
+
+/* Only expose capabilities available in the portable procfs monitor. */
+.linuxMonitor #ixActions,.linuxMonitor .ixThreads tr>:last-child,
+.linuxMonitor #procActions button:not(:first-child),.linuxMonitor #apply,
+.linuxMonitor[data-workspace=containers] .sub-toolbar button:not(:first-child),
+.linuxMonitor[data-workspace=procmon] .segmented button:nth-child(n+3){display:none}
+.linuxMonitor .ixRail{grid-template-columns:repeat(2,minmax(0,1fr))}
+.linuxMonitor .ixRail button{flex-direction:row;padding:9px}
