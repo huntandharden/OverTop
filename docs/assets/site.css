@@ -72,3 +72,8 @@ th { color: var(--text); background: #1b1b23; }
 .footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; }
 .footer p { font-size: .9rem; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.shots { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr)); }
+.shots figure { display: grid; gap: .6rem; }
+.shots img { border: 1px solid var(--line); border-radius: .6rem; }
+figcaption { color: var(--muted); font-size: .92rem; line-height: 1.5; }
+@media (max-width: 30rem) { .shots { grid-template-columns: 1fr; } }
