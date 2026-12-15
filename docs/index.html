@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr" data-repository="">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kurulumsuz, sürücüsüz görev yöneticisi, Process Explorer ve Procmon tarzı inceleme aracı. Windows, macOS ve Linux.">
+  <title>OverTop | Taşınabilir sorun giderme ve güvenlik analizi aracı</title>
+  <link rel="alternate" hreflang="en" href="index.en.html">
+  <link rel="icon" type="image/png" href="media/overtop.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">İçeriğe geç</a>
+  <header class="masthead">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><img src="media/overtop.png" alt="" width="256" height="256"><span>Over<span>Top</span></span></a>
+      <nav class="primary-nav" aria-label="Ana menü">
+        <a href="#features">Özellikler</a>
+        <a href="#platforms">Platformlar</a>
+        <a href="#start">Başlangıç</a>
+        <a href="#download">İndir</a>
+      </nav>
+      <nav class="locale" aria-label="Dil">
+        <a href="index.html" lang="tr" hreflang="tr" aria-current="page">TR</a>
+        <a href="index.en.html" lang="en" hreflang="en">EN</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <h1>Süreçlere en tepeden bakın<span>.</span></h1>
+        <p>OverTop; görev yöneticisi, Process Explorer, Procmon ve System Informer tarzı incelemeyi tek yerde toplar. Kurulum ve sürücü gerektirmez, Windows, macOS ve Linux üzerinde çalışır.</p>
+        <ul class="badges"><li>Taşınabilir</li><li>Sürücüsüz</li><li>MIT lisansı</li><li>Go ile yazıldı</li><li>Windows · macOS · Linux</li></ul>
+        <div class="actions">
+          <a class="button primary" href="#download">İndirme bilgisi</a>
+          <a class="button" href="#features">Özellikleri gör</a>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="screens" aria-labelledby="screens-title">
+      <div class="wrap">
+        <div class="section-intro"><h2 id="screens-title">Ekran görüntüleri</h2><p>Arayüz Linux üzerinde çalışırken alındı. Windows ve macOS'ta aynı arayüz kullanılır.</p></div>
+        <div class="shots"><figure><a href="media/overview-tr.png"><img src="media/overview-tr.png" width="1440" height="860" loading="lazy" alt="OverTop genel bakış ekranı"></a><figcaption>Genel bakış: CPU, bellek, disk ve ağ, kaynak geçmişi ve en yoğun uygulamalar.</figcaption></figure><figure><a href="media/processes-tr.png"><img src="media/processes-tr.png" width="1440" height="860" loading="lazy" alt="OverTop süreç listesi"></a><figcaption>Süreçler: düz liste, süreç ağacı ve uygulamaya göre görünüm. Çift tıklayarak derin inceleme açılır.</figcaption></figure></div>
+      </div>
+    </section>
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="section-intro"><h2 id="features-title">Sorun gidermeden güvenlik analizine</h2><p>Aynı araç hem 'bilgisayar neden yavaş?' sorusuna hem 'bu süreç şüpheli mi?' sorusuna yanıt arar.</p></div>
+        <div class="grid"><article class="card"><h3>Canlı izleme</h3><p>CPU, bellek, disk, ağ ve çekirdek başına yük; düz, ağaç ve uygulamaya göre süreç listesi; son dakikaların geçmişi.</p><ul><li>Olay kaydı: bir anı işaretleyin, öncesindeki 60 ve sonrasındaki 15 saniyeyi inceleyin.</li></ul></article><article class="card"><h3>Process Explorer tarzı inceleme</h3><p>10 sekmede komut satırı, imza ve SHA-256, iş parçacıkları, modüller, tanıtıcılar, bellek haritası, bellek dizeleri, hex görünümü, ortam, belirteç ve soketler.</p><ul><li>Bellek haritasında RWX bölgeleri vurgulanır.</li></ul></article><article class="card"><h3>Procmon tarzı olay akışı</h3><p>Sürücüsüz süreç, dosya sistemi, kayıt defteri ve ağ olayları; içerme ve dışlama kuralları.</p><ul><li>Yetkiniz varsa yerel olay kaynağı kullanılır (Windows'ta ETW), yoksa tarama yapılır.</li></ul></article><article class="card"><h3>Tespitler</h3><p>MITRE ATT&CK etiketli yerleşik davranış kuralları, ana-çocuk süreç denetimleri, kalıcılık taraması ve kendi Sigma tarzı kurallarınız.</p><ul><li>Bulgular kanıt değil, buluşsal işarettir.</li></ul></article><article class="card"><h3>Adli araçlar</h3><p>Anlık görüntü ve fark, SHA-256 bildirimli kanıt paketleri, desen taraması (YARA alt kümesi), bellek dökümü, önyükleme günlüğü, itibar sorgusu, ECS ve OCSF dışa aktarım.</p><ul><li>Salt okunur mod (--read-only) durum değiştiren her eylemi engeller.</li></ul></article><article class="card"><h3>Kaynak yöneticisi</h3><p>Uygulama başına CPU sınırı, EcoQoS ve bellek bütçesi kuralları.</p><ul><li>Varsayılan deneme modudur (dry-run). Değişiklikler kaydedilir ve geri alınabilir.</li></ul></article></div>
+      </div>
+    </section>
+    <section class="section" id="platforms" aria-labelledby="platforms-title">
+      <div class="wrap">
+        <div class="section-intro"><h2 id="platforms-title">Platformlar</h2><p>Üç platform da eşit öncelikli hedeftir. Aşağıdaki tablo bugünkü durumu gösterir.</p></div>
+        <div class="table-wrap"><table><thead><tr><th scope="col">Platform</th><th scope="col">İzleme</th><th scope="col">Denetim (sonlandır, öncelik, yönetici)</th><th scope="col">Derin inceleme</th></tr></thead><tbody><tr><th scope="row">Windows 10/11 (amd64, arm64 derlemeleri)</th><td>Evet</td><td>Evet</td><td>Tüm sekmeler</td></tr><tr><th scope="row">macOS (evrensel)</th><td>Evet</td><td>Evet (QoS farklı davranır)</td><td>Çoğu sekme</td></tr><tr><th scope="row">Linux (amd64, arm64)</th><td>Evet</td><td>Yok</td><td>Genel ve iş parçacıkları</td></tr></tbody></table></div>
+        <p class="note">Dürüst durum: sürüm 1.0.0'ın Windows ve macOS derlemeleri Linux'tan çapraz derlenmiştir ve gerçek makinelerde kısmen denenmiştir. Paketler kod imzalı değildir.</p>
+      </div>
+    </section>
+    <section class="section" id="start" aria-labelledby="start-title">
+      <div class="wrap">
+        <div class="section-intro"><h2 id="start-title">Başlangıç</h2></div>
+        <ol class="steps"><li><h3>Paketi indirin</h3><p>Platformunuzun paketini Releases sayfasından indirip SHA-256 değerini doğrulayın.</p></li><li><h3>Klasöre çıkarın</h3><p>Yazılabilir bir klasöre açın. <code>portable.toml</code> çalıştırılabilir dosyaların yanında kalsın. Ayarlar ve geçmiş yanındaki <code>data</code> klasöründe tutulur.</p></li><li><h3>Çalıştırın</h3><p><code>overtop.exe</code> (Windows), <code>OverTop.app</code> (macOS) veya <code>./overtop</code> (Linux). Komut satırı için <code>otop help</code>.</p></li></ol>
+        <p class="note">macOS imzasız test paketini engelleyebilir; gerekirse kaynaktan derleyin. ETW gibi bazı özellikler yükseltilmiş yetki ister.</p>
+      </div>
+    </section>
+    <section class="section" id="download" aria-labelledby="download-title">
+      <div class="wrap">
+        <div class="section-intro"><h2 id="download-title">İndir</h2><p>Taşınabilir paketler ve SHA-256 dosyaları GitHub'daki Releases sayfasındadır.</p></div>
+        <div class="actions"><a class="button primary" data-github-path="/releases" hidden>Releases sayfasına git</a></div>
+        <p style="margin-top:1rem">Kaynaktan derlemek için Go 1.26 veya üstü gerekir: <code>go install github.com/huntandharden/OverTop/cmd/otop@latest</code></p>
+        <div class="links"><a data-github-path="/blob/main/README.tr.md" hidden>README</a><a data-github-path="/blob/main/docs/NASIL-CALISIR.md" hidden>Nasıl çalışır</a><a data-github-path="/blob/main/docs/release/v1.0.0.tr.md" hidden>v1.0.0 sürüm notları</a><a data-github-path="/blob/main/SECURITY.md" hidden>Güvenlik</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap"><p>OverTop · MIT lisansı · Sorun giderme ve güvenlik analizi için taşınabilir araç.</p></div></footer>
+</body>
+</html>

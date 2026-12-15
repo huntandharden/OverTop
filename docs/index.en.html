@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-repository="">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A portable task manager, Process Explorer and Procmon style inspection tool with no installer and no driver. Windows, macOS and Linux.">
+  <title>OverTop | Portable troubleshooting and security analysis tool</title>
+  <link rel="alternate" hreflang="tr" href="index.html">
+  <link rel="icon" type="image/png" href="media/overtop.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.en.html"><img src="media/overtop.png" alt="" width="256" height="256"><span>Over<span>Top</span></span></a>
+      <nav class="primary-nav" aria-label="Main menu">
+        <a href="#features">Features</a>
+        <a href="#platforms">Platforms</a>
+        <a href="#start">Get started</a>
+        <a href="#download">Download</a>
+      </nav>
+      <nav class="locale" aria-label="Language">
+        <a href="index.html" lang="tr" hreflang="tr">TR</a>
+        <a href="index.en.html" lang="en" hreflang="en" aria-current="page">EN</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <h1>See every process from the top<span>.</span></h1>
+        <p>OverTop combines a task manager, Process Explorer, Procmon and System Informer style inspection in one place. No installer, no kernel driver. It runs on Windows, macOS and Linux.</p>
+        <ul class="badges"><li>Portable</li><li>No driver</li><li>MIT license</li><li>Written in Go</li><li>Windows · macOS · Linux</li></ul>
+        <div class="actions">
+          <a class="button primary" href="#download">Download</a>
+          <a class="button" href="#features">Explore features</a>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="screens" aria-labelledby="screens-title">
+      <div class="wrap">
+        <div class="section-intro"><h2 id="screens-title">Screenshots</h2><p>The interface running on Linux. Windows and macOS use the same interface.</p></div>
+        <div class="shots"><figure><a href="media/overview-en.png"><img src="media/overview-en.png" width="1440" height="860" loading="lazy" alt="OverTop overview screen"></a><figcaption>Overview: CPU, memory, disk and network, resource history and top applications.</figcaption></figure><figure><a href="media/processes-en.png"><img src="media/processes-en.png" width="1440" height="860" loading="lazy" alt="OverTop process list"></a><figcaption>Processes: flat list, process tree and grouped by application. Double-click to open deep inspection.</figcaption></figure></div>
+      </div>
+    </section>
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="section-intro"><h2 id="features-title">From troubleshooting to security analysis</h2><p>One tool that helps answer both “why is this machine slow?” and “is this process suspicious?”.</p></div>
+        <div class="grid"><article class="card"><h3>Live monitoring</h3><p>CPU, memory, disk, network and per-core load; a process list as flat list, tree or grouped by application; a history of the last minutes.</p><ul><li>Incident recording: mark a moment and review the 60 s before and 15 s after.</li></ul></article><article class="card"><h3>Process Explorer style inspection</h3><p>Ten tabs: command line, signature and SHA-256, threads, modules, handles, memory map, live memory strings, hex view, environment, token and sockets.</p><ul><li>The memory map highlights RWX regions.</li></ul></article><article class="card"><h3>Procmon style event stream</h3><p>Process, file system, registry and network events without a driver, with include and exclude rules.</p><ul><li>A native event feed is used when you have the rights (ETW on Windows); otherwise OverTop polls.</li></ul></article><article class="card"><h3>Detections</h3><p>Built-in behavior rules tagged with MITRE ATT&CK, parent-child checks, a persistence scan, and your own Sigma-style rules.</p><ul><li>Findings are heuristic signals, not verdicts.</li></ul></article><article class="card"><h3>Forensic tools</h3><p>Snapshot and diff, evidence bundles with a SHA-256 manifest, pattern scan (YARA subset), memory dump, boot log, reputation lookup, ECS and OCSF export.</p><ul><li>Read-only mode (--read-only) blocks every state-changing action.</li></ul></article><article class="card"><h3>Resource governor</h3><p>Per-application CPU caps, EcoQoS and memory budgets.</p><ul><li>The default is dry-run. Changes are logged and can be undone.</li></ul></article></div>
+      </div>
+    </section>
+    <section class="section" id="platforms" aria-labelledby="platforms-title">
+      <div class="wrap">
+        <div class="section-intro"><h2 id="platforms-title">Platforms</h2><p>All three platforms are equal priorities. The table shows where things stand today.</p></div>
+        <div class="table-wrap"><table><thead><tr><th scope="col">Platform</th><th scope="col">Monitoring</th><th scope="col">Control (end, priority, governor)</th><th scope="col">Deep inspection</th></tr></thead><tbody><tr><th scope="row">Windows 10/11 (amd64, arm64 builds)</th><td>Yes</td><td>Yes</td><td>All tabs</td></tr><tr><th scope="row">macOS (universal)</th><td>Yes</td><td>Yes (QoS behaves differently)</td><td>Most tabs</td></tr><tr><th scope="row">Linux (amd64, arm64)</th><td>Yes</td><td>Not available</td><td>General and threads</td></tr></tbody></table></div>
+        <p class="note">Honest status: the 1.0.0 Windows and macOS builds are cross-compiled from Linux and only partly tested on real machines. Packages are not code-signed.</p>
+      </div>
+    </section>
+    <section class="section" id="start" aria-labelledby="start-title">
+      <div class="wrap">
+        <div class="section-intro"><h2 id="start-title">Get started</h2></div>
+        <ol class="steps"><li><h3>Download the package</h3><p>Get the package for your platform from the Releases page and check its SHA-256.</p></li><li><h3>Extract it</h3><p>Extract into a writable folder. Keep <code>portable.toml</code> next to the executables. Settings and history stay in the <code>data</code> folder beside them.</p></li><li><h3>Run it</h3><p><code>overtop.exe</code> (Windows), <code>OverTop.app</code> (macOS) or <code>./overtop</code> (Linux). Use <code>otop help</code> for the command line.</p></li></ol>
+        <p class="note">macOS may block the unsigned test package; build from source if so. Some features, such as the ETW feed, need elevated rights.</p>
+      </div>
+    </section>
+    <section class="section" id="download" aria-labelledby="download-title">
+      <div class="wrap">
+        <div class="section-intro"><h2 id="download-title">Download</h2><p>Portable packages and their SHA-256 files are on the Releases page in GitHub.</p></div>
+        <div class="actions"><a class="button primary" data-github-path="/releases" hidden>Go to Releases</a></div>
+        <p style="margin-top:1rem">To build from source you need Go 1.26 or newer: <code>go install github.com/huntandharden/OverTop/cmd/otop@latest</code></p>
+        <div class="links"><a data-github-path="/blob/main/README.md" hidden>README</a><a data-github-path="/blob/main/docs/HOW-IT-WORKS.md" hidden>How it works</a><a data-github-path="/blob/main/docs/release/v1.0.0.en.md" hidden>v1.0.0 release notes</a><a data-github-path="/blob/main/SECURITY.md" hidden>Security</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap"><p>OverTop · MIT license · A portable tool for troubleshooting and security analysis.</p></div></footer>
+</body>
+</html>
